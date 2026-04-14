@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aeolus — Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <!-- Fallback: fonts load from Google CDN; works offline too via system fonts -->
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:       #0d0d1a;
+      --bg2:      #12122a;
+      --bg3:      #1a1a35;
+      --orange:   #ff6b35;
+      --pink:     #e91e8c;
+      --purple:   #7b2fff;
+      --cyan:     #00e5ff;
+      --white:    #f0f0f8;
+      --muted:    #8888aa;
+      --border:   rgba(255,255,255,0.08);
+      --radius:   12px;
+      --font:     'Space Grotesk', sans-serif;
+      --mono:     'Space Mono', monospace;
+    }
+
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--white);
+      font-family: var(--font);
+      font-size: 16px;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* Nav */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1rem 2.5rem;
+      background: rgba(13,13,26,0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-logo {
+      font-family: var(--mono); font-size: 1.1rem; font-weight: 700;
+      background: linear-gradient(90deg, var(--orange), var(--pink));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+      text-decoration: none;
+    }
+    .nav-links { display: flex; gap: 1.5rem; list-style: none; flex-wrap: wrap; }
+    .nav-links a { color: var(--muted); text-decoration: none; font-size: 0.85rem; font-weight: 500; letter-spacing: 0.05em; text-transform: uppercase; transition: color 0.2s; }
+    .nav-links a:hover { color: var(--white); }
+
+    /* Hero */
+    .hero {
+      min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center; padding: 6rem 2rem 4rem; position: relative; overflow: hidden;
+    }
+    .hero::after {
+      content: ''; position: absolute; width: 600px; height: 600px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(123,47,255,0.18) 0%, transparent 70%);
+      top: 50%; left: 50%; transform: translate(-50%, -50%); pointer-events: none;
+    }
+    .hero-tag { font-family: var(--mono); font-size: 0.8rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--orange); margin-bottom: 1.2rem; }
+    .hero h1 { font-size: clamp(3rem, 8vw, 6.5rem); font-weight: 700; line-height: 1.05; letter-spacing: -0.02em; margin-bottom: 1.5rem; }
+    .hero h1 .line-gradient { background: linear-gradient(135deg, var(--orange) 0%, var(--pink) 50%, var(--purple) 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+    .hero-desc { max-width: 520px; color: var(--muted); font-size: 1.05rem; margin-bottom: 2.5rem; line-height: 1.7; }
+    .hero-badges { display: flex; gap: 0.75rem; flex-wrap: wrap; justify-content: center; margin-bottom: 3rem; }
+    .badge { padding: 0.35rem 0.9rem; border-radius: 999px; font-size: 0.8rem; font-weight: 500; border: 1px solid; }
+    .badge-orange { border-color: var(--orange); color: var(--orange); }
+    .badge-pink   { border-color: var(--pink);   color: var(--pink); }
+    .badge-purple { border-color: var(--purple);  color: var(--purple); }
+    .badge-cyan   { border-color: var(--cyan);    color: var(--cyan); }
+    .hero-scroll { position: absolute; bottom: 2.5rem; left: 50%; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 0.5rem; color: var(--muted); font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; animation: bounce 2s infinite; }
+    .hero-scroll::after { content: ''; width: 1px; height: 40px; background: linear-gradient(to bottom, var(--muted), transparent); }
+    @keyframes bounce { 0%, 100% { transform: translateX(-50%) translateY(0); } 50% { transform: translateX(-50%) translateY(6px); } }
+
+    /* Section */
+    section { padding: 5rem 2rem; max-width: 1200px; margin: 0 auto; }
+    .section-header { margin-bottom: 2.5rem; }
+    .section-label { font-family: var(--mono); font-size: 0.75rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--orange); margin-bottom: 0.6rem; }
+    .section-title { font-size: clamp(1.8rem, 4vw, 2.8rem); font-weight: 700; letter-spacing: -0.02em; }
+    .section-title span { background: linear-gradient(90deg, var(--pink), var(--purple)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+    .section-desc { color: var(--muted); margin-top: 0.75rem; max-width: 560px; font-size: 0.95rem; }
+
+    /* About */
+    #about { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+    .about-text p { color: var(--muted); margin-bottom: 1rem; line-height: 1.8; }
+    .about-text p strong { color: var(--white); }
+    .about-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .stat-card { background: var(--bg2); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.5rem; transition: border-color 0.2s; }
+    .stat-card:hover { border-color: rgba(255,107,53,0.4); }
+    .stat-number { font-size: 2rem; font-weight: 700; font-family: var(--mono); background: linear-gradient(90deg, var(--orange), var(--pink)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+    .stat-label { font-size: 0.85rem; color: var(--muted); margin-top: 0.25rem; }
+
+    /* Masonry Gallery */
+    .gallery { columns: 3; column-gap: 1rem; }
+    .gallery-item { break-inside: avoid; margin-bottom: 1rem; border-radius: var(--radius); overflow: hidden; position: relative; cursor: pointer; background: var(--bg2); }
+    .gallery-item img { width: 100%; display: block; transition: transform 0.4s ease; }
+    .gallery-item:hover img { transform: scale(1.04); }
+    .gallery-item .overlay { position: absolute; inset: 0; background: linear-gradient(to top, rgba(13,13,26,0.85) 0%, transparent 50%); opacity: 0; transition: opacity 0.3s; display: flex; align-items: flex-end; padding: 1rem; }
+    .gallery-item:hover .overlay { opacity: 1; }
+    .overlay-text { font-size: 0.82rem; font-weight: 500; color: var(--white); }
+
+    /* Slideshow Projects */
+    .project-block { margin-bottom: 3rem; }
+    .project-title { font-size: 1.1rem; font-weight: 600; margin-bottom: 0.4rem; }
+    .project-meta { font-size: 0.85rem; color: var(--muted); margin-bottom: 1rem; }
+    .slideshow-wrap { position: relative; }
+    .slideshow { display: flex; gap: 0.75rem; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 0.5rem; scrollbar-width: thin; scrollbar-color: var(--purple) var(--bg2); }
+    .slideshow::-webkit-scrollbar { height: 4px; }
+    .slideshow::-webkit-scrollbar-track { background: var(--bg2); border-radius: 2px; }
+    .slideshow::-webkit-scrollbar-thumb { background: var(--purple); border-radius: 2px; }
+    .slideshow-item { flex: 0 0 auto; width: 380px; scroll-snap-align: start; border-radius: var(--radius); overflow: hidden; cursor: pointer; border: 1px solid var(--border); transition: border-color 0.2s; }
+    .slideshow-item:hover { border-color: rgba(233,30,140,0.4); }
+    .slideshow-item img { width: 100%; display: block; aspect-ratio: 16/9; object-fit: cover; object-position: top; }
+
+    /* Poster Grid */
+    .poster-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.5rem; }
+    .poster-card { background: var(--bg2); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; transition: transform 0.3s, border-color 0.3s; cursor: pointer; }
+    .poster-card:hover { transform: translateY(-4px); border-color: rgba(233,30,140,0.4); }
+    .poster-card img { width: 100%; display: block; }
+    .poster-card-body { padding: 1.2rem; }
+    .poster-card-title { font-weight: 600; font-size: 1rem; margin-bottom: 0.3rem; }
+    .poster-card-desc { font-size: 0.85rem; color: var(--muted); }
+    .tag { display: inline-block; margin-top: 0.75rem; padding: 0.2rem 0.6rem; border-radius: 999px; font-size: 0.75rem; font-weight: 500; background: rgba(233,30,140,0.15); color: var(--pink); border: 1px solid rgba(233,30,140,0.3); }
+
+    /* Sticker Grid */
+    .sticker-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)); gap: 0.75rem; }
+    .sticker-item { background: var(--bg2); border: 1px solid var(--border); border-radius: var(--radius); padding: 0.6rem; display: flex; align-items: center; justify-content: center; transition: transform 0.2s, border-color 0.2s; cursor: pointer; }
+    .sticker-item:hover { transform: scale(1.1) rotate(-2deg); border-color: rgba(255,107,53,0.5); }
+    .sticker-item img { width: 100%; height: auto; display: block; }
+
+    /* Lightbox */
+    .lightbox { display: none; position: fixed; inset: 0; z-index: 1000; background: rgba(0,0,0,0.93); align-items: center; justify-content: center; padding: 2rem; }
+    .lightbox.active { display: flex; }
+    .lightbox img { max-width: 90vw; max-height: 90vh; object-fit: contain; border-radius: var(--radius); box-shadow: 0 0 80px rgba(123,47,255,0.3); }
+    .lightbox-close { position: absolute; top: 1.5rem; right: 1.5rem; background: none; border: 1px solid var(--border); color: var(--white); width: 2.5rem; height: 2.5rem; border-radius: 50%; cursor: pointer; font-size: 1.2rem; display: flex; align-items: center; justify-content: center; transition: background 0.2s; }
+    .lightbox-close:hover { background: rgba(255,255,255,0.1); }
+
+    .divider { width: 100%; height: 1px; background: var(--border); max-width: 1200px; margin: 0 auto; }
+
+    footer { text-align: center; padding: 3rem 2rem; color: var(--muted); font-size: 0.85rem; border-top: 1px solid var(--border); }
+    footer a { color: var(--orange); text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+
+    @media (max-width: 768px) {
+      nav { padding: 0.8rem 1.2rem; }
+      .nav-links { gap: 1rem; }
+      #about { grid-template-columns: 1fr; gap: 2rem; }
+      .gallery { columns: 2; }
+      .slideshow-item { width: 280px; }
+    }
+    @media (max-width: 480px) {
+      .gallery { columns: 1; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-logo" href="#">AEOLUS</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#illustration">Illustration</a></li>
+    <li><a href="#design">Design</a></li>
+    <li><a href="#stickers">Stickers</a></li>
+  </ul>
+</nav>
+
+<!-- Hero -->
+<div class="hero">
+  <p class="hero-tag">✦ Portfolio 2024 – 2026</p>
+  <h1>Hi, I'm<br/><span class="line-gradient">Aeolus.</span></h1>
+  <p class="hero-desc">A designer and illustrator based in Hong Kong, studying Design+ at HKU. I make things that are colourful, a little chaotic, and always intentional.</p>
+  <div class="hero-badges">
+    <span class="badge badge-orange">Procreate</span>
+    <span class="badge badge-pink">Canva</span>
+    <span class="badge badge-purple">UI Design</span>
+    <span class="badge badge-cyan">Illustration</span>
+    <span class="badge badge-orange">Infographic</span>
+  </div>
+  <div class="hero-scroll">scroll</div>
+</div>
+
+<!-- About -->
+<section id="about">
+  <div class="about-text">
+    <div class="section-header">
+      <p class="section-label">// 01 — About</p>
+      <h2 class="section-title">Designer.<br/><span>Storyteller.</span></h2>
+    </div>
+    <p>I'm a first-year student at <strong>The University of Hong Kong</strong>, enrolled in the Bachelor of Arts and Sciences in <strong>Design+</strong> programme. My work sits at the intersection of illustration, visual communication, and inclusive design.</p>
+    <p>I've created visual identities, sticker packs, and promotional materials for student organisations, and built UI concepts for AI-powered educational tools. I believe good design should be accessible, expressive, and a little surprising.</p>
+    <p>Outside of coursework, I draw a lot — fan art, original characters, and the occasional MTR line anthropomorphised into anime characters.</p>
+  </div>
+  <div class="about-stats">
+    <div class="stat-card"><div class="stat-number">300+</div><div class="stat-label">Illustrations created</div></div>
+    <div class="stat-card"><div class="stat-number">16</div><div class="stat-label">Stickers in active use</div></div>
+    <div class="stat-card"><div class="stat-number">🥈</div><div class="stat-label">GenAI Hackathon for SDGs</div></div>
+    <div class="stat-card"><div class="stat-number">HKU</div><div class="stat-label">Design+ Programme</div></div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- Illustration -->
+<section id="illustration">
+  <div class="section-header">
+    <p class="section-label">// 02 — Illustration</p>
+    <h2 class="section-title">Original <span>Artwork</span></h2>
+    <p class="section-desc">Digital illustrations made with Procreate. Click any image to view full size.</p>
+  </div>
+  <div class="gallery">
+    <div class="gallery-item" onclick="openLightbox(this)"><img src="images/illustration/illus_1.png" alt="Project: Eden — Fan Art" loading="lazy"/><div class="overlay"><span class="overlay-text">Project: Eden — Fan Art</span></div></div>
+    <div class="gallery-item" onclick="openLightbox(this)"><img src="images/illustration/vocaloid1.png" alt="全キャン BABY — Vocaloid Fan Art" loading="lazy"/><div class="overlay"><span class="overlay-text">全キャン BABY — Vocaloid Fan Art</span></div></div>
+    <div class="gallery-item" onclick="openLightbox(this)"><img src="images/illustration/mtr_1.png" alt="MTR Lines as Characters" loading="lazy"/><div class="overlay"><span class="overlay-text">MTR Lines as Characters</span></div></div>
+    <div class="gallery-item" onclick="openLightbox(this)"><img src="images/illustration/cyra.png" alt="Cyra — Original Character" loading="lazy"/><div class="overlay"><span class="overlay-text">Cyra — Original Character</span></div></div>
+    <div class="gallery-item" onclick="openLightbox(this)"><img src="images/illustration/illus_2.png" alt="Character Scene" loading="lazy"/><div class="overlay"><span class="overlay-text">Character Scene</span></div></div>
+    <div class="gallery-item" onclick="openLightbox(this)"><img src="images/illustration/pink_room.png" alt="Pink Room — Scene Illustration" loading="lazy"/><div class="overlay"><span class="overlay-text">Pink Room — Scene Illustration</span></div></div>
+    <div class="gallery-item" onclick="openLightbox(this)"><img src="images/illustration/illus_3.png" alt="Illustration" loading="lazy"/><div class="overlay"><span class="overlay-text">Illustration</span></div></div>
+    <div class="gallery-item" onclick="openLightbox(this)"><img src="images/illustration/illus_4.png" alt="Illustration" loading="lazy"/><div class="overlay"><span class="overlay-text">Illustration</span></div></div>
+    <div class="gallery-item" onclick="openLightbox(this)"><img src="images/illustration/illus_5.png" alt="Illustration" loading="lazy"/><div class="overlay"><span class="overlay-text">Illustration</span></div></div>
+    <div class="gallery-item" onclick="openLightbox(this)"><img src="images/illustration/illus_6.png" alt="Illustration" loading="lazy"/><div class="overlay"><span class="overlay-text">Illustration</span></div></div>
+    <div class="gallery-item" onclick="openLightbox(this)"><img src="images/illustration/illus_7.png" alt="Illustration" loading="lazy"/><div class="overlay"><span class="overlay-text">Illustration</span></div></div>
+    <div class="gallery-item" onclick="openLightbox(this)"><img src="images/illustration/illus_8.png" alt="Illustration" loading="lazy"/><div class="overlay"><span class="overlay-text">Illustration</span></div></div>
+    <div class="gallery-item" onclick="openLightbox(this)"><img src="images/illustration/illus_9.png" alt="Illustration" loading="lazy"/><div class="overlay"><span class="overlay-text">Illustration</span></div></div>
+    <div class="gallery-item" onclick="openLightbox(this)"><img src="images/illustration/illus_10.png" alt="Illustration" loading="lazy"/><div class="overlay"><span class="overlay-text">Illustration</span></div></div>
+    <div class="gallery-item" onclick="openLightbox(this)"><img src="images/illustration/illus_11.png" alt="Illustration" loading="lazy"/><div class="overlay"><span class="overlay-text">Illustration</span></div></div>
+    <div class="gallery-item" onclick="openLightbox(this)"><img src="images/illustration/illus_12.png" alt="Illustration" loading="lazy"/><div class="overlay"><span class="overlay-text">Illustration</span></div></div>
+    <div class="gallery-item" onclick="openLightbox(this)"><img src="images/illustration/illus_13.png" alt="Illustration" loading="lazy"/><div class="overlay"><span class="overlay-text">Illustration</span></div></div>
+    <div class="gallery-item" onclick="openLightbox(this)"><img src="images/illustration/illus_14.png" alt="Illustration" loading="lazy"/><div class="overlay"><span class="overlay-text">Illustration</span></div></div>
+    <div class="gallery-item" onclick="openLightbox(this)"><img src="images/illustration/illus_15.png" alt="Illustration" loading="lazy"/><div class="overlay"><span class="overlay-text">Illustration</span></div></div>
+    <div class="gallery-item" onclick="openLightbox(this)"><img src="images/illustration/illus_16.png" alt="Illustration" loading="lazy"/><div class="overlay"><span class="overlay-text">Illustration</span></div></div>
+    <div class="gallery-item" onclick="openLightbox(this)"><img src="images/illustration/illus_17.png" alt="Illustration" loading="lazy"/><div class="overlay"><span class="overlay-text">Illustration</span></div></div>
+    <div class="gallery-item" onclick="openLightbox(this)"><img src="images/illustration/mtr_2.png" alt="MTR Characters — Detail" loading="lazy"/><div class="overlay"><span class="overlay-text">MTR Characters — Detail</span></div></div>
+    <div class="gallery-item" onclick="openLightbox(this)"><img src="images/illustration/mtr_3.png" alt="MTR Characters" loading="lazy"/><div class="overlay"><span class="overlay-text">MTR Characters</span></div></div>
+    <div class="gallery-item" onclick="openLightbox(this)"><img src="images/illustration/mtr_4.png" alt="MTR Characters" loading="lazy"/><div class="overlay"><span class="overlay-text">MTR Characters</span></div></div>
+    <div class="gallery-item" onclick="openLightbox(this)"><img src="images/illustration/mtr_5.png" alt="MTR Characters" loading="lazy"/><div class="overlay"><span class="overlay-text">MTR Characters</span></div></div>
+    <div class="gallery-item" onclick="openLightbox(this)"><img src="images/illustration/vocaloid2.png" alt="Vocaloid Fan Art" loading="lazy"/><div class="overlay"><span class="overlay-text">Vocaloid Fan Art</span></div></div>
+    <div class="gallery-item" onclick="openLightbox(this)"><img src="images/illustration/cyra_1.png" alt="Cyra — Character Study" loading="lazy"/><div class="overlay"><span class="overlay-text">Cyra — Character Study</span></div></div>
+    <div class="gallery-item" onclick="openLightbox(this)"><img src="images/illustration/cyra_2.png" alt="Cyra — Variant" loading="lazy"/><div class="overlay"><span class="overlay-text">Cyra — Variant</span></div></div>
+    <div class="gallery-item" onclick="openLightbox(this)"><img src="images/illustration/five_girls_1.png" alt="Five Girls — Group Illustration" loading="lazy"/><div class="overlay"><span class="overlay-text">Five Girls — Group Illustration</span></div></div>
+    <div class="gallery-item" onclick="openLightbox(this)"><img src="images/illustration/five_girls_2.png" alt="Five Girls — Detail" loading="lazy"/><div class="overlay"><span class="overlay-text">Five Girls — Detail</span></div></div>
+    <div class="gallery-item" onclick="openLightbox(this)"><img src="images/illustration/five_girls_3.png" alt="Five Girls — Detail" loading="lazy"/><div class="overlay"><span class="overlay-text">Five Girls — Detail</span></div></div>
+    <div class="gallery-item" onclick="openLightbox(this)"><img src="images/illustration/baking_material.png" alt="Baking Material" loading="lazy"/><div class="overlay"><span class="overlay-text">Baking Material</span></div></div>
+    <div class="gallery-item" onclick="openLightbox(this)"><img src="images/illustration/chongcha1.webp" alt="Shattered Hope — Fan Art" loading="lazy"/><div class="overlay"><span class="overlay-text">Shattered Hope — Fan Art</span></div></div>
+    <div class="gallery-item" onclick="openLightbox(this)"><img src="images/illustration/chongcha2.webp" alt="DRDT — Fan Art" loading="lazy"/><div class="overlay"><span class="overlay-text">DRDT — Fan Art</span></div></div>
+    <div class="gallery-item" onclick="openLightbox(this)"><img src="images/illustration/chongcha3.webp" alt="Project Eden's Garden — Fan Art" loading="lazy"/><div class="overlay"><span class="overlay-text">Project Eden's Garden — Fan Art</span></div></div>
+    <div class="gallery-item" onclick="openLightbox(this)"><img src="images/illustration/chongcha4.webp" alt="Danganronpa Another — Fan Art" loading="lazy"/><div class="overlay"><span class="overlay-text">Danganronpa Another — Fan Art</span></div></div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- Design Work -->
+<section id="design">
+  <div class="section-header">
+    <p class="section-label">// 03 — Design Work</p>
+    <h2 class="section-title">Visual <span>Communication</span></h2>
+    <p class="section-desc">Posters, infographics, and presentation design for academic and organisational projects. Scroll horizontally to browse slide decks.</p>
+  </div>
+
+  <!-- Standalone Posters -->
+  <div class="poster-grid" style="margin-bottom:3rem;">
+    <div class="poster-card" onclick="openLightbox(this)">
+      <img src="images/design/cchu9007.png" alt="Bisexual Erasure in Social Media"/>
+      <div class="poster-card-body">
+        <div class="poster-card-title">Bisexual Erasure in Social Media</div>
+        <div class="poster-card-desc">Research infographic exploring LGBTQ+ representation on digital platforms. CCHU 9007.</div>
+        <span class="tag">Infographic Poster</span>
+      </div>
+    </div>
+    <div class="poster-card" onclick="openLightbox(this)">
+      <img src="images/design/poli1003.png" alt="The Empty Cradle"/>
+      <div class="poster-card-body">
+        <div class="poster-card-title">The Empty Cradle</div>
+        <div class="poster-card-desc">Data visualisation on fertility policy in South Korea and France. POLI 1003.</div>
+        <span class="tag">Data Visualisation</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- DESN1001 -->
+  <div class="project-block">
+    <div class="project-title">Fire Risk: ShumShuiPo</div>
+    <div class="project-meta">Urban design presentation — DESN 1001 · Scroll to browse all slides →</div>
+    <div class="slideshow">
+      <div class="slideshow-item" onclick="openLightbox(this)"><img src="images/design/desn1001/slide1.png" alt="DESN1001 Slide 1" loading="lazy"/></div>
+      <div class="slideshow-item" onclick="openLightbox(this)"><img src="images/design/desn1001/slide2.png" alt="DESN1001 Slide 2" loading="lazy"/></div>
+      <div class="slideshow-item" onclick="openLightbox(this)"><img src="images/design/desn1001/slide3.png" alt="DESN1001 Slide 3" loading="lazy"/></div>
+    </div>
+  </div>
+
+  <!-- PS906 -->
+  <div class="project-block">
+    <div class="project-title">Do Narcissists Really Say "I" More Often?</div>
+    <div class="project-meta">Debunking the "I" Illusion — PS 906 Introduction to Psychology · Scroll to browse all 12 slides →</div>
+    <div class="slideshow">
+      <div class="slideshow-item" onclick="openLightbox(this)"><img src="images/design/ps906/slide_1.png" alt="PS906 Slide 1" loading="lazy"/></div>
+      <div class="slideshow-item" onclick="openLightbox(this)"><img src="images/design/ps906/slide_2.png" alt="PS906 Slide 2" loading="lazy"/></div>
+      <div class="slideshow-item" onclick="openLightbox(this)"><img src="images/design/ps906/slide_3.png" alt="PS906 Slide 3" loading="lazy"/></div>
+      <div class="slideshow-item" onclick="openLightbox(this)"><img src="images/design/ps906/slide_4.png" alt="PS906 Slide 4" loading="lazy"/></div>
+      <div class="slideshow-item" onclick="openLightbox(this)"><img src="images/design/ps906/slide_5.png" alt="PS906 Slide 5" loading="lazy"/></div>
+      <div class="slideshow-item" onclick="openLightbox(this)"><img src="images/design/ps906/slide_6.png" alt="PS906 Slide 6" loading="lazy"/></div>
+      <div class="slideshow-item" onclick="openLightbox(this)"><img src="images/design/ps906/slide_7.png" alt="PS906 Slide 7" loading="lazy"/></div>
+      <div class="slideshow-item" onclick="openLightbox(this)"><img src="images/design/ps906/slide_8.png" alt="PS906 Slide 8" loading="lazy"/></div>
+      <div class="slideshow-item" onclick="openLightbox(this)"><img src="images/design/ps906/slide_9.png" alt="PS906 Slide 9" loading="lazy"/></div>
+      <div class="slideshow-item" onclick="openLightbox(this)"><img src="images/design/ps906/slide_10.png" alt="PS906 Slide 10" loading="lazy"/></div>
+      <div class="slideshow-item" onclick="openLightbox(this)"><img src="images/design/ps906/slide_11.png" alt="PS906 Slide 11" loading="lazy"/></div>
+      <div class="slideshow-item" onclick="openLightbox(this)"><img src="images/design/ps906/slide_12.png" alt="PS906 Slide 12" loading="lazy"/></div>
+    </div>
+  </div>
+
+  <!-- PS908 -->
+  <div class="project-block">
+    <div class="project-title">How WEIRD and Androcentric Is Sex Research?</div>
+    <div class="project-meta">Global Inequities in Study Populations — PS 908 Social Psychology · Scroll to browse all 13 slides →</div>
+    <div class="slideshow">
+      <div class="slideshow-item" onclick="openLightbox(this)"><img src="images/design/ps908/slide_1.png" alt="PS908 Slide 1" loading="lazy"/></div>
+      <div class="slideshow-item" onclick="openLightbox(this)"><img src="images/design/ps908/slide_2.png" alt="PS908 Slide 2" loading="lazy"/></div>
+      <div class="slideshow-item" onclick="openLightbox(this)"><img src="images/design/ps908/slide_3.png" alt="PS908 Slide 3" loading="lazy"/></div>
+      <div class="slideshow-item" onclick="openLightbox(this)"><img src="images/design/ps908/slide_4.png" alt="PS908 Slide 4" loading="lazy"/></div>
+      <div class="slideshow-item" onclick="openLightbox(this)"><img src="images/design/ps908/slide_5.png" alt="PS908 Slide 5" loading="lazy"/></div>
+      <div class="slideshow-item" onclick="openLightbox(this)"><img src="images/design/ps908/slide_6.png" alt="PS908 Slide 6" loading="lazy"/></div>
+      <div class="slideshow-item" onclick="openLightbox(this)"><img src="images/design/ps908/slide_7.png" alt="PS908 Slide 7" loading="lazy"/></div>
+      <div class="slideshow-item" onclick="openLightbox(this)"><img src="images/design/ps908/slide_8.png" alt="PS908 Slide 8" loading="lazy"/></div>
+      <div class="slideshow-item" onclick="openLightbox(this)"><img src="images/design/ps908/slide_9.png" alt="PS908 Slide 9" loading="lazy"/></div>
+      <div class="slideshow-item" onclick="openLightbox(this)"><img src="images/design/ps908/slide_10.png" alt="PS908 Slide 10" loading="lazy"/></div>
+      <div class="slideshow-item" onclick="openLightbox(this)"><img src="images/design/ps908/slide_11.png" alt="PS908 Slide 11" loading="lazy"/></div>
+      <div class="slideshow-item" onclick="openLightbox(this)"><img src="images/design/ps908/slide_12.png" alt="PS908 Slide 12" loading="lazy"/></div>
+      <div class="slideshow-item" onclick="openLightbox(this)"><img src="images/design/ps908/slide_13.png" alt="PS908 Slide 13" loading="lazy"/></div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- Stickers -->
+<section id="stickers">
+  <div class="section-header">
+    <p class="section-label">// 04 — Stickers</p>
+    <h2 class="section-title">RIC <span>Sticker Pack</span></h2>
+    <p class="section-desc">A set of 16 illustrated stickers created for HKU's Rights and Interests Committee. Currently in active use by the organisation.</p>
+  </div>
+  <div class="sticker-grid">
+    <div class="sticker-item" onclick="openLightbox(this)"><img src="images/stickers/sticker_1.png" alt="你好" loading="lazy"/></div>
+    <div class="sticker-item" onclick="openLightbox(this)"><img src="images/stickers/sticker_2.png" alt="再见" loading="lazy"/></div>
+    <div class="sticker-item" onclick="openLightbox(this)"><img src="images/stickers/sticker_3.png" alt="早安" loading="lazy"/></div>
+    <div class="sticker-item" onclick="openLightbox(this)"><img src="images/stickers/sticker_4.png" alt="晚安" loading="lazy"/></div>
+    <div class="sticker-item" onclick="openLightbox(this)"><img src="images/stickers/sticker_5.png" alt="哇" loading="lazy"/></div>
+    <div class="sticker-item" onclick="openLightbox(this)"><img src="images/stickers/sticker_6.png" alt="爱" loading="lazy"/></div>
+    <div class="sticker-item" onclick="openLightbox(this)"><img src="images/stickers/sticker_7.png" alt="耶" loading="lazy"/></div>
+    <div class="sticker-item" onclick="openLightbox(this)"><img src="images/stickers/sticker_8.png" alt="谢谢" loading="lazy"/></div>
+    <div class="sticker-item" onclick="openLightbox(this)"><img src="images/stickers/sticker_9.png" alt="OK" loading="lazy"/></div>
+    <div class="sticker-item" onclick="openLightbox(this)"><img src="images/stickers/sticker_10.png" alt="加油" loading="lazy"/></div>
+    <div class="sticker-item" onclick="openLightbox(this)"><img src="images/stickers/sticker_11.png" alt="对不起" loading="lazy"/></div>
+    <div class="sticker-item" onclick="openLightbox(this)"><img src="images/stickers/sticker_12.png" alt="升天" loading="lazy"/></div>
+    <div class="sticker-item" onclick="openLightbox(this)"><img src="images/stickers/sticker_13.png" alt="哭" loading="lazy"/></div>
+    <div class="sticker-item" onclick="openLightbox(this)"><img src="images/stickers/sticker_14.png" alt="崩溃" loading="lazy"/></div>
+    <div class="sticker-item" onclick="openLightbox(this)"><img src="images/stickers/sticker_15.png" alt="V我50" loading="lazy"/></div>
+    <div class="sticker-item" onclick="openLightbox(this)"><img src="images/stickers/sticker_16.png" alt="生日快乐" loading="lazy"/></div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 Aeolus · HKU Design+ · <a href="https://github.com/Pragmaticide" target="_blank">GitHub</a> · <a href="https://www.pinterest.com/Xxxxmaticide/" target="_blank">Pinterest</a> · <a href="https://www.tumblr.com/xxxxmaticide" target="_blank">Tumblr</a></p>
+  <p style="margin-top:0.5rem;font-size:0.8rem;">Built with HTML & CSS · Hosted on GitHub Pages</p>
+</footer>
+
+<!-- Lightbox -->
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+  <button class="lightbox-close" onclick="closeLightbox()">✕</button>
+  <img id="lightbox-img" src="" alt="" onclick="event.stopPropagation()"/>
+</div>
+
+<script>
+  function openLightbox(el) {
+    const img = el.querySelector('img');
+    document.getElementById('lightbox-img').src = img.src;
+    document.getElementById('lightbox-img').alt = img.alt;
+    document.getElementById('lightbox').classList.add('active');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeLightbox() {
+    document.getElementById('lightbox').classList.remove('active');
+    document.body.style.overflow = '';
+  }
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox(); });
+</script>
+</body>
+</html>
